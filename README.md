@@ -61,6 +61,10 @@ If you are generating new images specifically for Snap, we recommend Nano Banana
 ## Features
 
 - **Snap** — auto-detect pixel grid in AI art, rebuild with perfect alignment. Transparency preserved
+- **Clean Lines** — the outline your art drew, measured from the original: 1px stays 1px, thick stays thick, no outline means none is added. Closed, even, no doubled lines, no stubs, no backdrop specks. One-click **Auto clean** also cuts a flat backdrop
+- **GIF & video** — drop a GIF, MP4 or WEBM: every frame snaps to one shared grid and palette (no jitter), then download a pixel GIF or sprite sheet
+- **Finds the grid wherever the sprite sits** — crop it, pad it, draw it off-center: Snap reads the pixel size from the art and lines the grid up with its pixel edges before sampling
+- **Quality score** — 0–100 score with outline coverage, even-line share, stray line pixels, mixed corners and orphan pixels
 - **Clean / Detail** — convert any image to pixel art, 8×8 to 256×256
 - **Crop** — 1:1 editor with drag & zoom
 - **Compare** — before / after / split views + Monocle magnifier for snap results

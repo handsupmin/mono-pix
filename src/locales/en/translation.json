@@ -7,7 +7,7 @@
     "placeholder": "Drop an image here, or",
     "button": "Upload Image",
     "dragActive": "Drop it here!",
-    "formats": "PNG, JPG, JPEG, WEBP · Max 20MB",
+    "formats": "PNG, JPG, WEBP, GIF, MP4/WEBM · Max 20MB (video 80MB)",
     "tryDemo": "Try Demo"
   },
   "controls": {
@@ -46,7 +46,9 @@
   "preview": {
     "cropSize": "Crop size",
     "outputMode": "Output mode",
-    "finalOutput": "Final output"
+    "finalOutput": "Final output",
+    "source": "Source",
+    "pixelAnimation": "Pixel animation"
   },
   "history": {
     "title": "History",
@@ -87,5 +89,150 @@
     "convertDisabledNoImage": "Upload an image first",
     "convertDisabledNoResolution": "Select a valid resolution",
     "downloadDisabled": "Convert the image first"
+  },
+  "studio": {
+    "title": "Pixel Studio",
+    "intro": "Optional finishing steps. Nothing runs until you hit Apply — open a step to preview it live.",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "undo": "Undo (⌘Z)",
+    "redo": "Redo (⇧⌘Z)",
+    "revert": "Revert all edits",
+    "colors": "colors",
+    "transparent": "transparent",
+    "opaque": "opaque background",
+    "next": "Next",
+    "customColor": "Custom color",
+    "previewBadge": "Preview · not applied",
+    "lock": {
+      "needsTransparency": "Remove the background first",
+      "alreadyAnimated": "Already animated — your GIF/video frames are used"
+    },
+    "background": {
+      "title": "Remove Background",
+      "desc": "Hard cutoff — every pixel ends fully solid or fully clear.",
+      "color": "Background color",
+      "noCandidates": "Edges are already transparent. Apply to harden semi-transparent pixels.",
+      "tolerance": "Tolerance",
+      "scope": "Scope",
+      "fromEdges": "From edges",
+      "everywhere": "Everywhere",
+      "stat": "−{{count}} px cleared"
+    },
+    "lines": {
+      "title": "Clean Lines",
+      "desc": "One even outline, as thick as the art draws it. No doubled lines, no stubs.",
+      "thickness": "Line thickness",
+      "auto": "Auto",
+      "thicknessFound": "The art uses a {{count}}px outline.",
+      "thicknessHint": "Auto keeps what the art has: 1px stays 1px, 2px stays 2px.",
+      "corners": "Corners",
+      "cornersSquare": "Square",
+      "cornersDiagonal": "Diagonal",
+      "cornersHint": "Square keeps the L-shaped corner pixel; diagonal removes it. Auto follows the art.",
+      "closeGaps": "Close outline gaps",
+      "closeGapsHint": "Finishes breaks in the outline and trims fill pixels sticking out past it.",
+      "pruneSpurs": "Remove stubs",
+      "pruneSpursHint": "Short bits of line that stick out past the outline are removed.",
+      "despeckle": "Remove noise",
+      "despeckleHint": "Single stray pixels blend in. Eye shines and sparkles are kept.",
+      "noLineArt": "No outline found, so none is added. Only noise cleanup applies.",
+      "stat": "Quality {{from}} → {{to}} · {{count}} px fixed"
+    },
+    "cleanup": {
+      "title": "Clean Up",
+      "desc": "Close outline gaps, fill pinholes, remove stray specks.",
+      "bridge": "Bridge outline gaps",
+      "bridgeHint": "Closes 1px breaks the cutoff left in the outline.",
+      "holes": "Fill pinholes",
+      "holesHint": "Fills small enclosed transparent holes.",
+      "islands": "Remove stray pixels",
+      "islandsHint": "Deletes tiny floating specks.",
+      "maxSize": "Max size",
+      "stat": "{{count}} px changed"
+    },
+    "outline": {
+      "title": "Outline",
+      "desc": "Add a crisp outline around the sprite.",
+      "placement": "Placement",
+      "outer": "Outside",
+      "inner": "Inside",
+      "thickness": "Thickness",
+      "shape": "Corners",
+      "rounded": "Rounded",
+      "square": "Square",
+      "color": "Color",
+      "color_darkest": "Darkest",
+      "color_black": "Black",
+      "color_selective": "Selective",
+      "color_custom": "Custom",
+      "selectiveHint": "Each outline pixel uses a darker shade of the color it touches — the classic “sel-out” look.",
+      "clean": "Keep the line even",
+      "cleanHint": "Edges that already have a line this thick get nothing more, so outlines never double up."
+    },
+    "palette": {
+      "title": "Lock Palette",
+      "desc": "Reduce colors or snap to a game palette.",
+      "auto": "Reduce",
+      "preset": "Preset",
+      "custom": "Custom",
+      "colors": "Colors",
+      "customHint": "{{count}} colors recognized. Paste HEX codes (Lospec .hex works).",
+      "stat": "{{from}} → {{to}} colors"
+    },
+    "export": {
+      "title": "Export Sprite",
+      "desc": "Game-ready PNG at an exact integer scale.",
+      "scale": "Scale",
+      "trim": "Trim empty edges",
+      "trimHint": "Crop to the sprite's bounding box.",
+      "size": "Output {{w}} × {{h}} px",
+      "png": "Download sprite PNG",
+      "palette": "Download palette (.hex)",
+      "gif": "Download GIF ({{count}} frames)",
+      "sheet": "Download sprite sheet"
+    },
+    "auto": "auto",
+    "animate": {
+      "title": "Animate",
+      "desc": "Loop the clean frame into an idle, hop or hit animation.",
+      "motion": "Motion",
+      "strength": "Strength",
+      "speed": "Speed",
+      "frames": "{{count}} frames",
+      "trimHint": "Crop to the area the motion covers.",
+      "gif": "Download GIF",
+      "sheet": "Download sprite sheet",
+      "playing": "Animation preview",
+      "kind_breathe": "Breathe",
+      "kindHint_breathe": "Idle, upper body dips",
+      "kind_bounce": "Hop",
+      "kindHint_bounce": "Squash, jump, land",
+      "kind_float": "Float",
+      "kindHint_float": "Gentle hover",
+      "kind_sway": "Sway",
+      "kindHint_sway": "Top leans side to side",
+      "kind_jelly": "Jelly",
+      "kindHint_jelly": "Squash & stretch",
+      "kind_spin": "Spin",
+      "kindHint_spin": "Coin-style turn",
+      "kind_hit": "Hit",
+      "kindHint_hit": "Flash + shake"
+    },
+    "quality": {
+      "label": "quality",
+      "outline": "Outline closed: {{value}}",
+      "even": "Even {{count}}px line: {{value}}",
+      "noOutline": "No outline",
+      "stray": "Stray line pixels: {{count}}",
+      "corners": "Mixed corners: {{count}}",
+      "orphans": "Orphan pixels: {{count}}"
+    },
+    "autoClean": {
+      "label": "Auto clean",
+      "hint": "Removes a flat backdrop, then evens out the outline at the thickness the art uses. Undoable.",
+      "done": "Cleaned — fine-tune below"
+    },
+    "frames": "{{count}} frames"
   }
 }

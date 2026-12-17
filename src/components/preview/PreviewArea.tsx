@@ -1,5 +1,8 @@
 import { useConversionStore } from '@/stores/conversion.store'
 import { useSettingsStore } from '@/stores/settings.store'
+import { useStudioStore } from '@/stores/studio.store'
+import { useTranslation } from 'react-i18next'
+import { AnimationPlayer } from '@/components/studio/AnimationPlayer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 const MIN_ZOOM = 1
@@ -27,6 +30,7 @@ function ZoomablePixelCanvas({
   className,
   gridSize,
   onCanvasSize,
+  resetKey,
   children,
 }: {
   src: string
@@ -34,6 +38,8 @@ function ZoomablePixelCanvas({
   className?: string
   gridSize?: SnapGridSize | null
   onCanvasSize?: (w: number, h: number) => void
+  /** Zoom/pan reset when this changes (defaults to `src`). Studio edits keep the zoom. */
+  resetKey?: string
   children?: React.ReactNode
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -67,13 +73,14 @@ function ZoomablePixelCanvas({
     img.src = src
   }, [src, gridSize, onCanvasSize])
 
-  // Reset zoom/pan when src changes (cleanup runs before next effect)
+  // Reset zoom/pan when the image identity changes (cleanup runs before next effect)
+  const zoomKey = resetKey ?? src
   useEffect(() => {
     return () => {
       setZoom(1)
       setPan({ x: 0, y: 0 })
     }
-  }, [src])
+  }, [zoomKey])
 
   // Wheel zoom
   const handleWheel = useCallback((e: React.WheelEvent) => {
@@ -554,7 +561,13 @@ export function PreviewArea() {
     useConversionStore()
   const { outputMode, viewMode, pixelateMode, gridOverlay, gridColor, setViewMode } =
     useSettingsStore()
-  const resultDataUrl = outputMode === 'resized' ? resizedResultDataUrl : originalResultDataUrl
+  const { t } = useTranslation()
+  const draftDataUrl = useStudioStore((s) => s.draft?.dataUrl)
+  const animation = useStudioStore((s) => s.animation)
+  const resultAnimation = useConversionStore((s) => s.animation)
+  const sourceAnimation = useConversionStore((s) => s.sourceAnimation)
+  const resultDataUrl =
+    draftDataUrl ?? (outputMode === 'resized' ? resizedResultDataUrl : originalResultDataUrl)
   const [canvasSize, setCanvasSize] = useState<{ w: number; h: number } | null>(null)
   const snapGridSize = useMemo(() => {
     if (!colCuts || !rowCuts) return null
@@ -580,6 +593,17 @@ export function PreviewArea() {
 
   if (!resultDataUrl || !originalCroppedDataUrl) return null
 
+  if (animation)
+    return <AnimationPlayer animation={animation} label={t('studio.animate.playing')} />
+
+  // GIF / video input: play the frames (a studio draft still shows as a single frame).
+  if (resultAnimation && sourceAnimation && !draftDataUrl) {
+    if (viewMode === 'before')
+      return <AnimationPlayer animation={sourceAnimation} label={t('preview.source')} />
+    if (viewMode === 'after')
+      return <AnimationPlayer animation={resultAnimation} label={t('preview.pixelAnimation')} />
+  }
+
   const showSnapGrid = pixelateMode === 'snap' && gridOverlay && colCuts && rowCuts && canvasSize
 
   if (viewMode === 'before') {
@@ -599,6 +623,7 @@ export function PreviewArea() {
           className="rounded-xl"
           gridSize={snapGridSize}
           onCanvasSize={handleCanvasSize}
+          resetKey={originalCroppedDataUrl}
         >
           {showSnapGrid && canvasSize && (
             <SnapGridOverlay
@@ -610,6 +635,12 @@ export function PreviewArea() {
             />
           )}
         </ZoomablePixelCanvas>
+        {draftDataUrl && (
+          <span className="absolute top-3 left-3 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-black bg-amber-400 px-2 py-1 rounded pointer-events-none">
+            <span className="w-1.5 h-1.5 rounded-full bg-black/70 animate-pulse" />
+            {t('studio.previewBadge')}
+          </span>
+        )}
       </div>
     )
   }

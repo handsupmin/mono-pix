@@ -7,7 +7,7 @@
     "placeholder": "Suelta una imagen aquí, o",
     "button": "Subir imagen",
     "dragActive": "¡Suéltala aquí!",
-    "formats": "PNG, JPG, JPEG, WEBP · Máx 20MB",
+    "formats": "PNG, JPG, WEBP, GIF, MP4/WEBM · Máx 20MB (vídeo 80MB)",
     "tryDemo": "Probar demo"
   },
   "controls": {
@@ -46,7 +46,9 @@
   "preview": {
     "cropSize": "Tamaño del recorte",
     "outputMode": "Modo de salida",
-    "finalOutput": "Salida final"
+    "finalOutput": "Salida final",
+    "source": "Original",
+    "pixelAnimation": "Animación pixel"
   },
   "history": {
     "title": "Historial",
@@ -87,5 +89,150 @@
     "convertDisabledNoImage": "Sube una imagen primero",
     "convertDisabledNoResolution": "Selecciona una resolución válida",
     "downloadDisabled": "Convierte la imagen primero"
+  },
+  "studio": {
+    "title": "Pixel Studio",
+    "intro": "Pasos de acabado opcionales. Nada cambia hasta que pulses Aplicar — abre un paso para verlo en vivo.",
+    "apply": "Aplicar",
+    "cancel": "Cancelar",
+    "undo": "Deshacer (⌘Z)",
+    "redo": "Rehacer (⇧⌘Z)",
+    "revert": "Revertir todo",
+    "colors": "colores",
+    "transparent": "transparente",
+    "opaque": "fondo opaco",
+    "next": "Siguiente",
+    "customColor": "Color personalizado",
+    "previewBadge": "Vista previa · sin aplicar",
+    "lock": {
+      "needsTransparency": "Primero elimina el fondo",
+      "alreadyAnimated": "Ya es una animación: se usan los fotogramas del GIF/vídeo"
+    },
+    "background": {
+      "title": "Quitar fondo",
+      "desc": "Corte duro: cada píxel queda totalmente sólido o totalmente transparente.",
+      "color": "Color de fondo",
+      "noCandidates": "Los bordes ya son transparentes. Aplica para endurecer píxeles semitransparentes.",
+      "tolerance": "Tolerancia",
+      "scope": "Alcance",
+      "fromEdges": "Desde bordes",
+      "everywhere": "Todo",
+      "stat": "−{{count}} px eliminados"
+    },
+    "lines": {
+      "title": "Limpiar líneas",
+      "desc": "Un contorno uniforme, con el grosor del dibujo original. Sin líneas dobles ni restos.",
+      "thickness": "Grosor de línea",
+      "auto": "Auto",
+      "thicknessFound": "El dibujo usa un contorno de {{count}}px.",
+      "thicknessHint": "Auto conserva lo que tiene el dibujo: 1px sigue en 1px, 2px sigue en 2px.",
+      "corners": "Esquinas",
+      "cornersSquare": "Rectas",
+      "cornersDiagonal": "Diagonales",
+      "cornersHint": "Rectas conserva el píxel en L de cada esquina; diagonales lo quita. Auto sigue al dibujo.",
+      "closeGaps": "Cerrar huecos del contorno",
+      "closeGapsHint": "Completa los cortes del contorno y recorta el relleno que sobresale.",
+      "pruneSpurs": "Quitar restos de línea",
+      "pruneSpursHint": "Elimina los trozos cortos de línea que sobresalen del contorno.",
+      "despeckle": "Quitar ruido",
+      "despeckleHint": "Los píxeles sueltos se funden con su entorno. Los brillos de ojos y destellos se conservan.",
+      "noLineArt": "El dibujo no tiene contorno, así que no se añade ninguno. Solo se limpia el ruido.",
+      "stat": "Calidad {{from}} → {{to}} · {{count}} px corregidos"
+    },
+    "cleanup": {
+      "title": "Limpiar",
+      "desc": "Cierra huecos del contorno, rellena agujeros y quita motas.",
+      "bridge": "Cerrar huecos del contorno",
+      "bridgeHint": "Une los cortes de 1px que dejó el recorte.",
+      "holes": "Rellenar agujeros",
+      "holesHint": "Rellena pequeños agujeros transparentes encerrados.",
+      "islands": "Quitar píxeles sueltos",
+      "islandsHint": "Elimina motas pequeñas aisladas.",
+      "maxSize": "Tamaño máx.",
+      "stat": "{{count}} px cambiados"
+    },
+    "outline": {
+      "title": "Contorno",
+      "desc": "Añade un contorno nítido alrededor del sprite.",
+      "placement": "Posición",
+      "outer": "Exterior",
+      "inner": "Interior",
+      "thickness": "Grosor",
+      "shape": "Esquinas",
+      "rounded": "Redondas",
+      "square": "Cuadradas",
+      "color": "Color",
+      "color_darkest": "Más oscuro",
+      "color_black": "Negro",
+      "color_selective": "Selectivo",
+      "color_custom": "Personalizado",
+      "selectiveHint": "Cada píxel del contorno usa un tono más oscuro del color que toca: el clásico “sel-out”.",
+      "clean": "Mantener la línea uniforme",
+      "cleanHint": "Los bordes que ya tienen una línea de este grosor no reciben más, así el contorno nunca se duplica."
+    },
+    "palette": {
+      "title": "Fijar paleta",
+      "desc": "Reduce colores o ajusta a una paleta de juego.",
+      "auto": "Reducir",
+      "preset": "Preset",
+      "custom": "Propia",
+      "colors": "Colores",
+      "customHint": "{{count}} colores reconocidos. Pega códigos HEX (vale .hex de Lospec).",
+      "stat": "{{from}} → {{to}} colores"
+    },
+    "export": {
+      "title": "Exportar sprite",
+      "desc": "PNG listo para juegos a escala entera exacta.",
+      "scale": "Escala",
+      "trim": "Recortar bordes vacíos",
+      "trimHint": "Recorta al área del sprite.",
+      "size": "Salida {{w}} × {{h}} px",
+      "png": "Descargar sprite PNG",
+      "palette": "Descargar paleta (.hex)",
+      "gif": "Descargar GIF ({{count}} fotogramas)",
+      "sheet": "Descargar sprite sheet"
+    },
+    "auto": "auto",
+    "animate": {
+      "title": "Animar",
+      "desc": "Convierte el fotograma limpio en un bucle de reposo, salto o golpe.",
+      "motion": "Movimiento",
+      "strength": "Intensidad",
+      "speed": "Velocidad",
+      "frames": "{{count}} fotogramas",
+      "trimHint": "Recorta al área que cubre el movimiento.",
+      "gif": "Descargar GIF",
+      "sheet": "Descargar sprite sheet",
+      "playing": "Vista previa de animación",
+      "kind_breathe": "Respirar",
+      "kindHint_breathe": "Reposo, el torso baja",
+      "kind_bounce": "Salto",
+      "kindHint_bounce": "Agacharse, saltar, caer",
+      "kind_float": "Flotar",
+      "kindHint_float": "Suave vaivén",
+      "kind_sway": "Balanceo",
+      "kindHint_sway": "La parte alta se mece",
+      "kind_jelly": "Gelatina",
+      "kindHint_jelly": "Aplastar y estirar",
+      "kind_spin": "Girar",
+      "kindHint_spin": "Como una moneda",
+      "kind_hit": "Golpe",
+      "kindHint_hit": "Destello + temblor"
+    },
+    "quality": {
+      "label": "calidad",
+      "outline": "Contorno cerrado: {{value}}",
+      "even": "Línea uniforme de {{count}}px: {{value}}",
+      "noOutline": "Sin contorno",
+      "stray": "Píxeles de línea sobrantes: {{count}}",
+      "corners": "Esquinas mezcladas: {{count}}",
+      "orphans": "Píxeles huérfanos: {{count}}"
+    },
+    "autoClean": {
+      "label": "Limpieza automática",
+      "hint": "Quita un fondo liso y deja el contorno uniforme con el grosor del dibujo. Se puede deshacer.",
+      "done": "Limpio: ajusta abajo"
+    },
+    "frames": "{{count}} fotogramas"
   }
 }

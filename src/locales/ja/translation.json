@@ -7,7 +7,7 @@
     "placeholder": "ここに画像をドロップ、または",
     "button": "画像をアップロード",
     "dragActive": "ここにドロップ！",
-    "formats": "PNG, JPG, JPEG, WEBP · 最大 20MB",
+    "formats": "PNG, JPG, WEBP, GIF, MP4/WEBM · 最大 20MB（動画 80MB）",
     "tryDemo": "デモを試す"
   },
   "controls": {
@@ -46,7 +46,9 @@
   "preview": {
     "cropSize": "切り抜きサイズ",
     "outputMode": "出力モード",
-    "finalOutput": "最終出力"
+    "finalOutput": "最終出力",
+    "source": "元画像",
+    "pixelAnimation": "ピクセルアニメーション"
   },
   "history": {
     "title": "履歴",
@@ -87,5 +89,150 @@
     "convertDisabledNoImage": "先に画像をアップロードしてください",
     "convertDisabledNoResolution": "有効な解像度を選択してください",
     "downloadDisabled": "先に画像を変換してください"
+  },
+  "studio": {
+    "title": "ピクセルスタジオ",
+    "intro": "任意の仕上げ工程です。「適用」を押すまで何も変わりません — 工程を開くとライブプレビューが表示されます。",
+    "apply": "適用",
+    "cancel": "キャンセル",
+    "undo": "元に戻す (⌘Z)",
+    "redo": "やり直す (⇧⌘Z)",
+    "revert": "すべての編集を戻す",
+    "colors": "色",
+    "transparent": "透明背景",
+    "opaque": "不透明背景",
+    "next": "次へ",
+    "customColor": "カスタム色",
+    "previewBadge": "プレビュー · 未適用",
+    "lock": {
+      "needsTransparency": "先に背景を削除してください",
+      "alreadyAnimated": "すでにアニメーションです — GIF/動画のフレームを使います"
+    },
+    "background": {
+      "title": "背景削除",
+      "desc": "ハードカットオフ — 全ピクセルが完全不透明か完全透明に。",
+      "color": "背景色",
+      "noCandidates": "端はすでに透明です。適用すると半透明ピクセルを整理します。",
+      "tolerance": "許容範囲",
+      "scope": "範囲",
+      "fromEdges": "端から",
+      "everywhere": "全体",
+      "stat": "−{{count}}px 削除"
+    },
+    "lines": {
+      "title": "線の整理",
+      "desc": "元の太さのまま、均一に閉じたアウトライン。二重線とはみ出した線を取り除きます。",
+      "thickness": "線の太さ",
+      "auto": "自動",
+      "thicknessFound": "この絵のアウトラインは{{count}}pxです。",
+      "thicknessHint": "自動は元の太さに合わせます。1pxは1px、2pxは2pxのまま。",
+      "corners": "角",
+      "cornersSquare": "角あり",
+      "cornersDiagonal": "斜め",
+      "cornersHint": "角ありは曲がり角のL字ピクセルを残し、斜めは消します。自動は元の絵に合わせます。",
+      "closeGaps": "途切れたアウトラインをつなぐ",
+      "closeGapsHint": "アウトラインの切れ目をつなぎ、線の外にはみ出した塗りを整えます。",
+      "pruneSpurs": "はみ出した線を削除",
+      "pruneSpursHint": "アウトラインの外に飛び出した短い線を消します。",
+      "despeckle": "ノイズ除去",
+      "despeckleHint": "孤立したピクセルを周囲の色になじませます。目のハイライトやきらめきは残します。",
+      "noLineArt": "アウトラインのない絵なので新しく描きません。ノイズ除去のみ適用されます。",
+      "stat": "品質 {{from}} → {{to}} · {{count}}px 修正"
+    },
+    "cleanup": {
+      "title": "クリーンアップ",
+      "desc": "輪郭の隙間を埋め、穴を塞ぎ、ゴミを除去。",
+      "bridge": "輪郭の隙間を埋める",
+      "bridgeHint": "背景削除で切れた1pxの隙間をつなぎます。",
+      "holes": "小さな穴を埋める",
+      "holesHint": "内側に閉じた小さな透明の穴を埋めます。",
+      "islands": "浮いたピクセルを削除",
+      "islandsHint": "孤立した小さなゴミを消します。",
+      "maxSize": "最大サイズ",
+      "stat": "{{count}}px 変更"
+    },
+    "outline": {
+      "title": "アウトライン",
+      "desc": "スプライトの周りにくっきりしたアウトラインを描きます。",
+      "placement": "位置",
+      "outer": "外側",
+      "inner": "内側",
+      "thickness": "太さ",
+      "shape": "角",
+      "rounded": "丸",
+      "square": "角",
+      "color": "色",
+      "color_darkest": "最も暗い色",
+      "color_black": "黒",
+      "color_selective": "セレクティブ",
+      "color_custom": "カスタム",
+      "selectiveHint": "各輪郭ピクセルが接する色の暗いトーンを使います — 定番の「セルアウト」。",
+      "clean": "線の太さを均一に保つ",
+      "cleanHint": "すでにこの太さの線がある輪郭には描き足さないので、線が重なりません。"
+    },
+    "palette": {
+      "title": "パレット固定",
+      "desc": "色数を減らすか、ゲームパレットに合わせます。",
+      "auto": "減色",
+      "preset": "プリセット",
+      "custom": "カスタム",
+      "colors": "色数",
+      "customHint": "{{count}}色を認識。HEXコードを貼り付けてください (Lospec .hex 可)。",
+      "stat": "{{from}} → {{to}}色"
+    },
+    "export": {
+      "title": "スプライト書き出し",
+      "desc": "整数倍率のゲーム用PNG。",
+      "scale": "倍率",
+      "trim": "余白をトリム",
+      "trimHint": "スプライトの範囲に合わせて切り抜きます。",
+      "size": "出力 {{w}} × {{h}}px",
+      "png": "スプライトPNGをダウンロード",
+      "palette": "パレットをダウンロード (.hex)",
+      "gif": "GIFをダウンロード（{{count}}フレーム）",
+      "sheet": "スプライトシートをダウンロード"
+    },
+    "auto": "自動",
+    "animate": {
+      "title": "アニメート",
+      "desc": "クリーンな1枚から待機・ジャンプ・被弾ループを作成。",
+      "motion": "モーション",
+      "strength": "強さ",
+      "speed": "速度",
+      "frames": "{{count}}フレーム",
+      "trimHint": "モーション範囲に合わせて切り抜きます。",
+      "gif": "GIFをダウンロード",
+      "sheet": "スプライトシートをダウンロード",
+      "playing": "アニメーションプレビュー",
+      "kind_breathe": "呼吸",
+      "kindHint_breathe": "待機、上半身が沈む",
+      "kind_bounce": "ジャンプ",
+      "kindHint_bounce": "溜め・跳躍・着地",
+      "kind_float": "浮遊",
+      "kindHint_float": "ふわふわ",
+      "kind_sway": "揺れ",
+      "kindHint_sway": "上部が左右に",
+      "kind_jelly": "ゼリー",
+      "kindHint_jelly": "伸び縮み",
+      "kind_spin": "回転",
+      "kindHint_spin": "コインのように",
+      "kind_hit": "被弾",
+      "kindHint_hit": "フラッシュ+揺れ"
+    },
+    "quality": {
+      "label": "品質",
+      "outline": "閉じたアウトライン: {{value}}",
+      "even": "均一な{{count}}px線: {{value}}",
+      "noOutline": "アウトラインなし",
+      "stray": "はみ出した線のピクセル: {{count}}",
+      "corners": "不揃いな角: {{count}}",
+      "orphans": "孤立ピクセル: {{count}}"
+    },
+    "autoClean": {
+      "label": "自動クリーン",
+      "hint": "単色の背景を消し、アウトラインを元の太さで均一に整えます。元に戻せます。",
+      "done": "整理済み — 下で微調整"
+    },
+    "frames": "{{count}}フレーム"
   }
 }

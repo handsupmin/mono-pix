@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MonoPix promo reels</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0b0b0b;
+        color: #ddd;
+        font:
+          13px system-ui,
+          sans-serif;
+        display: flex;
+        gap: 16px;
+        padding: 16px;
+      }
+      canvas {
+        height: calc(100vh - 32px);
+        aspect-ratio: 9 / 16;
+        background: #151515;
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 280px;
+      }
+      button {
+        padding: 6px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="reel" width="1080" height="1920"></canvas>
+    <aside>
+      <strong>MonoPix promo reels</strong>
+      <nav id="reels" style="display: flex; flex-direction: column; gap: 4px"></nav>
+      <span id="status">Preparing…</span>
+      <button id="play" disabled>Play</button>
+      <button id="record" disabled>Record WebM</button>
+      <p>
+        Every frame is drawn from the real fast-pixelizer pipeline. For a frame-exact MP4, run
+        <code>scripts/promo/README.md</code>.
+      </p>
+    </aside>
+    <script type="module" src="./reel.ts"></script>
+  </body>
+</html>

@@ -108,6 +108,30 @@ useConvert hook
 
 투명도 처리: 셀 내 50% 이상 투명(alpha < 128)이면 해당 셀 전체를 투명으로 처리.
 
+### Pixel Studio (후처리, `stores/studio.store.ts` + `lib/pixel-ops.ts`)
+
+변환 결과 **그리드 레벨 이미지(1셀 = 1px, `resizedResult`)** 위에서 동작하는 선택형 후처리. AI 없음, 전부 결정적 픽셀 연산.
+
+- 단계: 배경 제거(하드 컷오프) → 선 정리(`cleanSprite`) → 정리(아웃라인 틈/구멍/잡티) → 아웃라인 → 팔레트 고정 → 애니메이트 → 스프라이트 내보내기
+- 선 정리·품질 점수·자동 배경 제거는 `fast-pixelizer`(≥1.4.0)의 `cleanSprite`/`analyzePixelArt`를 `pixel-ops`에서 감싸 씀 (`refine`, `analyze`, `autoClean`)
+- **원본 가이드**(`LineGuide`): 크롭한 원본 프레임 + 원본 좌표의 셀 경계(`sourceColCuts`/`sourceRowCuts`, 비-snap 모드는 균등 분할). `useConvert`가 `studio.init({ guide })`로 넘기고, 선 정리는 격자가 아니라 원본을 재서(선 굵기, 칸별 선·배경 비율, 모서리 방식) 외곽선을 놓음. 그래서 워커에 `imageData`를 transfer하지 않고 복사함
+- `selectLineGuide`: 배경 제거 외의 편집(아웃라인 추가, 팔레트 등)이 스택에 있으면 `null`. 원본이 더는 격자를 설명하지 못하기 때문. 이때는 격자만 보고 정리
+- 굵기는 원본을 따름(1겹→1px, 굵으면 그대로, 선이 없으면 안 그림). `thickness`/`corners`는 `'auto'`가 기본이고 선 정리 단계에서 직접 고를 수 있음
+- `FrameTransform`은 `(frame, index)`. 애니메이션은 0번 프레임이 정한 배경·잉크 임계값·굵기·모서리를 나머지 프레임에 그대로 넘김
+- **자동 정리(Auto clean)** 버튼: 단색 배경 제거 + 유사색 병합(`mergeSimilarColors`, OKLab 0.045) + 선 정리를 한 번의 undo 가능한 커밋(`step: 'auto'`)으로 적용. 자동 실행은 아님(버튼을 눌러야 함)
+- 아웃라인 단계: `thickness`(1~3px, 기본값은 그림에서 측정한 굵기)만큼 겹겹이 그림. `clean`(기본 on)이면 이미 그 굵기의 선이 있는 가장자리엔 그리지 않고, 그린 뒤 `refineLines({ thickness })`로 넘치는 겹을 걷어냄 → 선이 겹쳐 두꺼워지지 않음
+- **자동 적용 금지**: 추천(`getRecommendedStep`)만 하고, 카드를 열면 `draft` 미리보기, Apply 시에만 `commit`
+- 선행조건은 `getLockReason`으로 표현 (정리/아웃라인은 투명 픽셀 필요). 순서 강제는 하지 않음
+- 테두리가 단색 위주가 아니면(`backgroundDominance < 0.5`, 풍경 이미지) 배경 제거를 추천하지 않음
+- `commit/undo/redo` 시 `expandWithCuts(grid, colCuts, rowCuts)`로 원본 크기를 다시 그려 `conversion.store.updateResult`에 반영 → Preview/Download/Monocle이 자동으로 편집본을 따라감
+- 비-snap 모드는 `uniformCuts`로 컷 생성. 변환 상태가 `done`을 벗어나면 studio는 자동 reset
+- 색 거리 계산은 OKLab. 프리셋 팔레트는 `PRESET_PALETTES`
+- **GIF/영상 입력**(`lib/media.ts`): GIF는 `gifuct-js`로 디코딩(디스포절 처리), 영상은 `<video>` 시킹으로 12fps·최대 10초 샘플링, 최대 96프레임/총 48M 픽셀. 첫 프레임이 `dataUrl`이고 크롭 사각형을 모든 프레임에 동일 적용(`cropFrames`)
+- 워커는 프레임이 있으면 `snapFrames`(그리드 1회 검출 + 공유 팔레트 + 정적 셀 안정화)로 변환 → `conversion.store.animation`(그리드 레벨 프레임)·`sourceAnimation`(크롭 원본)
+- 스튜디오는 애니메이션이면 `baseAnimation`을 갖고, 각 단계가 `FrameTransform`을 `commit(step, image, transform)`에 넘겨 **모든 프레임에 같은 파라미터로** 적용(팔레트는 전체 프레임 시트에서 1회 계산). 애니메이트 단계는 잠김(`alreadyAnimated`)
+- 애니메이션 결과 다운로드는 GIF(원본 크기 모드면 크롭 폭 기준 정수 배율), 내보내기 단계에서 GIF/스프라이트 시트
+- 애니메이트(`lib/animate.ts`): 단일 프레임에 오프셋/스쿼시/시어/미러/플래시 변환을 적용하는 절차적 루프 7종. 편집 스택에 들어가지 않고 `studio.animation`으로 메인 캔버스에서 재생. GIF는 `gifenc`(타입은 `src/types/gifenc.d.ts`), 255색 이하면 무손실 + 투명 인덱스 0
+
 ### Canvas 안티앨리어싱 주의사항 (중요)
 
 `react-easy-crop`의 `croppedAreaPixels`는 **float 좌표**를 반환함.

@@ -7,7 +7,7 @@
     "placeholder": "이미지를 드래그하거나",
     "button": "이미지 업로드",
     "dragActive": "여기에 놓으세요!",
-    "formats": "PNG, JPG, JPEG, WEBP · 최대 20MB",
+    "formats": "PNG, JPG, WEBP, GIF, MP4/WEBM · 최대 20MB (영상 80MB)",
     "tryDemo": "데모로 체험하기"
   },
   "controls": {
@@ -46,7 +46,9 @@
   "preview": {
     "cropSize": "Crop 크기",
     "outputMode": "출력 방식",
-    "finalOutput": "최종 출력 크기"
+    "finalOutput": "최종 출력 크기",
+    "source": "원본",
+    "pixelAnimation": "픽셀 애니메이션"
   },
   "history": {
     "title": "히스토리",
@@ -87,5 +89,150 @@
     "convertDisabledNoImage": "먼저 이미지를 업로드하세요",
     "convertDisabledNoResolution": "유효한 해상도를 선택하세요",
     "downloadDisabled": "먼저 이미지를 변환하세요"
+  },
+  "studio": {
+    "title": "픽셀 스튜디오",
+    "intro": "선택형 마무리 단계예요. 적용을 누르기 전엔 아무것도 바뀌지 않아요 — 단계를 열면 실시간 미리보기가 떠요.",
+    "apply": "적용",
+    "cancel": "취소",
+    "undo": "실행 취소 (⌘Z)",
+    "redo": "다시 실행 (⇧⌘Z)",
+    "revert": "모든 편집 되돌리기",
+    "colors": "색",
+    "transparent": "투명 배경",
+    "opaque": "불투명 배경",
+    "next": "다음",
+    "customColor": "직접 선택",
+    "previewBadge": "미리보기 · 미적용",
+    "lock": {
+      "needsTransparency": "먼저 배경을 제거해야 해요",
+      "alreadyAnimated": "이미 애니메이션이에요 — GIF/영상 프레임을 그대로 써요"
+    },
+    "background": {
+      "title": "배경 제거",
+      "desc": "하드 컷오프 — 모든 픽셀이 완전 불투명 또는 완전 투명.",
+      "color": "배경 색",
+      "noCandidates": "가장자리가 이미 투명해요. 적용하면 반투명 픽셀을 정리해요.",
+      "tolerance": "허용 범위",
+      "scope": "범위",
+      "fromEdges": "가장자리부터",
+      "everywhere": "전체",
+      "stat": "−{{count}}px 제거"
+    },
+    "lines": {
+      "title": "선 정리",
+      "desc": "원본 굵기 그대로, 고르게 닫힌 외곽선. 겹친 선과 삐져나온 선을 없앱니다.",
+      "thickness": "선 굵기",
+      "auto": "자동",
+      "thicknessFound": "이 그림의 외곽선은 {{count}}px입니다.",
+      "thicknessHint": "자동은 원본 굵기를 따릅니다. 1px이면 1px, 2px이면 2px 그대로.",
+      "corners": "모서리",
+      "cornersSquare": "각진",
+      "cornersDiagonal": "대각선",
+      "cornersHint": "각진은 꺾이는 곳의 L자 픽셀을 남기고, 대각선은 지웁니다. 자동은 원본을 따릅니다.",
+      "closeGaps": "끊긴 외곽선 잇기",
+      "closeGapsHint": "외곽선이 끊긴 곳을 잇고, 선 밖으로 삐져나온 채움 픽셀을 정리합니다.",
+      "pruneSpurs": "삐져나온 선 제거",
+      "pruneSpursHint": "외곽선 밖으로 튀어나온 짧은 선 조각을 지웁니다.",
+      "despeckle": "잡티 제거",
+      "despeckleHint": "혼자 떨어진 픽셀을 주변 색에 합칩니다. 눈 하이라이트와 반짝임은 남깁니다.",
+      "noLineArt": "외곽선이 없는 그림이라 새로 그리지 않습니다. 잡티 정리만 적용됩니다.",
+      "stat": "품질 {{from}} → {{to}} · {{count}}px 수정"
+    },
+    "cleanup": {
+      "title": "정리",
+      "desc": "아웃라인 틈 메우기, 구멍 채우기, 잡티 제거.",
+      "bridge": "아웃라인 틈 메우기",
+      "bridgeHint": "배경 제거로 끊긴 1px 틈을 이어줘요.",
+      "holes": "작은 구멍 채우기",
+      "holesHint": "안쪽에 갇힌 작은 투명 구멍을 채워요.",
+      "islands": "떠다니는 픽셀 제거",
+      "islandsHint": "동떨어진 작은 잡티를 지워요.",
+      "maxSize": "최대 크기",
+      "stat": "{{count}}px 변경"
+    },
+    "outline": {
+      "title": "아웃라인",
+      "desc": "스프라이트 둘레에 선명한 외곽선을 그립니다.",
+      "placement": "위치",
+      "outer": "바깥",
+      "inner": "안쪽",
+      "thickness": "굵기",
+      "shape": "모서리",
+      "rounded": "둥글게",
+      "square": "각지게",
+      "color": "색",
+      "color_darkest": "가장 어두운 색",
+      "color_black": "검정",
+      "color_selective": "셀렉티브",
+      "color_custom": "직접 선택",
+      "selectiveHint": "외곽선 픽셀마다 맞닿은 색의 어두운 톤을 써요 — 클래식한 “셀아웃” 스타일.",
+      "clean": "선 굵기 고르게 유지",
+      "cleanHint": "이미 이 굵기의 선이 있는 가장자리에는 더 그리지 않아 선이 겹치지 않습니다."
+    },
+    "palette": {
+      "title": "팔레트 고정",
+      "desc": "색 수를 줄이거나 게임 팔레트에 맞춰요.",
+      "auto": "줄이기",
+      "preset": "프리셋",
+      "custom": "직접 입력",
+      "colors": "색 수",
+      "customHint": "{{count}}색 인식됨. HEX 코드를 붙여넣으세요 (Lospec .hex 가능).",
+      "stat": "{{from}} → {{to}}색"
+    },
+    "export": {
+      "title": "스프라이트 내보내기",
+      "desc": "정수 배율의 게임용 PNG.",
+      "scale": "배율",
+      "trim": "빈 여백 자르기",
+      "trimHint": "스프라이트 영역에 맞게 잘라요.",
+      "size": "출력 {{w}} × {{h}}px",
+      "png": "스프라이트 PNG 다운로드",
+      "palette": "팔레트 다운로드 (.hex)",
+      "gif": "GIF 다운로드 ({{count}}프레임)",
+      "sheet": "스프라이트 시트 다운로드"
+    },
+    "auto": "자동",
+    "animate": {
+      "title": "애니메이트",
+      "desc": "깨끗한 프레임 하나로 대기·점프·피격 루프를 만들어요.",
+      "motion": "모션",
+      "strength": "세기",
+      "speed": "속도",
+      "frames": "{{count}}프레임",
+      "trimHint": "모션이 차지하는 영역에 맞게 잘라요.",
+      "gif": "GIF 다운로드",
+      "sheet": "스프라이트 시트 다운로드",
+      "playing": "애니메이션 미리보기",
+      "kind_breathe": "숨쉬기",
+      "kindHint_breathe": "대기, 상체가 살짝 내려감",
+      "kind_bounce": "점프",
+      "kindHint_bounce": "웅크림 · 점프 · 착지",
+      "kind_float": "둥실",
+      "kindHint_float": "부드럽게 떠다님",
+      "kind_sway": "흔들림",
+      "kindHint_sway": "윗부분이 좌우로",
+      "kind_jelly": "젤리",
+      "kindHint_jelly": "찌그러짐 & 늘어남",
+      "kind_spin": "회전",
+      "kindHint_spin": "동전처럼 돌기",
+      "kind_hit": "피격",
+      "kindHint_hit": "번쩍 + 흔들림"
+    },
+    "quality": {
+      "label": "품질",
+      "outline": "외곽선 닫힘: {{value}}",
+      "even": "고른 {{count}}px 선: {{value}}",
+      "noOutline": "외곽선 없음",
+      "stray": "삐져나온 선 픽셀: {{count}}",
+      "corners": "섞인 모서리: {{count}}",
+      "orphans": "외톨이 픽셀: {{count}}"
+    },
+    "autoClean": {
+      "label": "자동 정리",
+      "hint": "단색 배경을 지우고, 외곽선을 원본 굵기에 맞춰 고르게 정리합니다. 되돌릴 수 있어요.",
+      "done": "정리 완료 — 아래에서 세부 조정"
+    },
+    "frames": "{{count}}프레임"
   }
 }

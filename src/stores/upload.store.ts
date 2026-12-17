@@ -1,10 +1,13 @@
 import { create } from 'zustand'
+import type { Animation } from '@/lib/media'
 
 export interface UploadedImage {
   file: File
   dataUrl: string
   naturalWidth: number
   naturalHeight: number
+  /** Decoded frames when the upload is an animated GIF or a video (first frame = `dataUrl`). */
+  animation?: Animation
 }
 
 interface UploadState {

@@ -4,7 +4,7 @@ import { useConversionStore } from '@/stores/conversion.store'
 import { useCropStore } from '@/stores/crop.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useUploadStore } from '@/stores/upload.store'
-import { Pencil, Search, Trash2, X } from 'lucide-react'
+import { ArrowRight, Pencil, Search, Trash2, X } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CropEditor } from './crop/CropEditor'
@@ -13,11 +13,12 @@ import { PreviewArea } from './preview/PreviewArea'
 import { LoadingOverlay } from './shared/LoadingOverlay'
 import { TryDemoFab } from './shared/TryDemoFab'
 import { ControlPanel } from './sidebar/ControlPanel'
+import { StudioPanel } from './studio/StudioPanel'
+import { useRecommendedStep } from '@/hooks/useRecommendedStep'
+import { useStudioStore } from '@/stores/studio.store'
+import { loadMediaFile } from '@/lib/media'
 import { Button } from './ui/button'
 import { UploadZone } from './upload/UploadZone'
-
-const SUPPORTED = ['image/png', 'image/jpeg', 'image/webp']
-const MAX_SIZE = 20 * 1024 * 1024
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent)
 
@@ -97,33 +98,20 @@ export function MainLayout() {
   } = useConversionStore()
   const { reset: resetCrop, resetForImage } = useCropStore()
   const { gridOverlay, gridColor, pixelateMode, viewMode, setViewMode } = useSettingsStore()
+  const recommendedStep = useRecommendedStep()
+  const { activeStep, setActiveStep } = useStudioStore()
 
   const isDone = status === 'done'
   const isConverting = status === 'converting'
   const hasImage = !!image
 
   const processDroppedFile = useCallback(
-    (file: File) => {
-      if (!SUPPORTED.includes(file.type)) return
-      if (file.size > MAX_SIZE) return
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const dataUrl = e.target?.result as string
-        const img = new Image()
-        img.onload = () => {
-          if (img.naturalWidth < 8 || img.naturalHeight < 8) return
-          resetForImage(img.naturalWidth, img.naturalHeight)
-          resetConversion()
-          setImage({
-            file,
-            dataUrl,
-            naturalWidth: img.naturalWidth,
-            naturalHeight: img.naturalHeight,
-          })
-        }
-        img.src = dataUrl
-      }
-      reader.readAsDataURL(file)
+    async (file: File) => {
+      const loaded = await loadMediaFile(file)
+      if ('error' in loaded) return
+      resetForImage(loaded.image.naturalWidth, loaded.image.naturalHeight)
+      resetConversion()
+      setImage(loaded.image)
     },
     [setImage, resetForImage, resetConversion],
   )
@@ -208,6 +196,20 @@ export function MainLayout() {
                 <Pencil className="w-3.5 h-3.5" />
                 {t('controls.backToEdit')}
               </button>
+
+              {/* Suggest — never run — the next post-processing step */}
+              {recommendedStep && !activeStep && (
+                <button
+                  onClick={() => setActiveStep(recommendedStep)}
+                  className="group flex items-center gap-2 pl-3 pr-4 py-2.5 rounded-full bg-amber-400 text-black shadow-lg hover:bg-amber-300 transition-colors text-sm font-medium"
+                >
+                  <span className="text-[10px] font-semibold uppercase tracking-wider opacity-70">
+                    {t('studio.next')}
+                  </span>
+                  {t(`studio.${recommendedStep}.title`)}
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </button>
+              )}
 
               {pixelateMode === 'snap' && detectedResolution && colCuts && rowCuts && (
                 <button
@@ -301,6 +303,13 @@ export function MainLayout() {
         {/* History panel at bottom */}
         <HistoryPanel />
       </div>
+
+      {/* Pixel Studio: optional post-processing, only once there is a result */}
+      {isDone && (
+        <div className="w-64 shrink-0 border-l border-border flex flex-col">
+          <StudioPanel />
+        </div>
+      )}
 
       {/* Right: Control panel */}
       <div className="w-56 shrink-0 border-l border-border flex flex-col">

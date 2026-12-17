@@ -5,15 +5,7 @@ import { cn } from '@/lib/utils'
 import { useUploadStore } from '@/stores/upload.store'
 import { useCropStore } from '@/stores/crop.store'
 import { useConversionStore } from '@/stores/conversion.store'
-
-const SUPPORTED = ['image/png', 'image/jpeg', 'image/webp']
-const MAX_SIZE = 20 * 1024 * 1024
-
-function validateFile(file: File): string | null {
-  if (!SUPPORTED.includes(file.type)) return 'errors.unsupportedFormat'
-  if (file.size > MAX_SIZE) return 'errors.fileTooLarge'
-  return null
-}
+import { SUPPORTED_TYPES, loadMediaFile } from '@/lib/media'
 
 export function UploadZone() {
   const { t } = useTranslation()
@@ -25,36 +17,16 @@ export function UploadZone() {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const processFile = useCallback(
-    (file: File) => {
-      const err = validateFile(file)
-      if (err) {
-        setError(t(err))
+    async (file: File) => {
+      setError(null)
+      const loaded = await loadMediaFile(file)
+      if ('error' in loaded) {
+        setError(t(loaded.error))
         return
       }
-      setError(null)
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const dataUrl = e.target?.result as string
-        const img = new Image()
-        img.onload = () => {
-          if (img.naturalWidth < 8 || img.naturalHeight < 8) {
-            setError(t('errors.imageTooSmall'))
-            return
-          }
-          resetForImage(img.naturalWidth, img.naturalHeight)
-          resetConversion()
-          setImage({
-            file,
-            dataUrl,
-            naturalWidth: img.naturalWidth,
-            naturalHeight: img.naturalHeight,
-          })
-        }
-        img.onerror = () => setError(t('errors.fileReadFailed'))
-        img.src = dataUrl
-      }
-      reader.onerror = () => setError(t('errors.fileReadFailed'))
-      reader.readAsDataURL(file)
+      resetForImage(loaded.image.naturalWidth, loaded.image.naturalHeight)
+      resetConversion()
+      setImage(loaded.image)
     },
     [t, setImage, resetForImage, resetConversion],
   )
@@ -93,7 +65,7 @@ export function UploadZone() {
         <input
           ref={inputRef}
           type="file"
-          accept={SUPPORTED.join(',')}
+          accept={SUPPORTED_TYPES.join(',')}
           className="hidden"
           onChange={onInputChange}
         />

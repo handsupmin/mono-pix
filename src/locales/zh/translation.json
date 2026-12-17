@@ -7,7 +7,7 @@
     "placeholder": "将图片拖放至此，或",
     "button": "上传图片",
     "dragActive": "放在这里！",
-    "formats": "PNG, JPG, JPEG, WEBP · 最大 20MB",
+    "formats": "PNG, JPG, WEBP, GIF, MP4/WEBM · 最大 20MB（视频 80MB）",
     "tryDemo": "试试演示"
   },
   "controls": {
@@ -46,7 +46,9 @@
   "preview": {
     "cropSize": "裁剪尺寸",
     "outputMode": "输出模式",
-    "finalOutput": "最终输出"
+    "finalOutput": "最终输出",
+    "source": "原图",
+    "pixelAnimation": "像素动画"
   },
   "history": {
     "title": "历史记录",
@@ -87,5 +89,150 @@
     "convertDisabledNoImage": "请先上传图片",
     "convertDisabledNoResolution": "请选择有效的分辨率",
     "downloadDisabled": "请先转换图片"
+  },
+  "studio": {
+    "title": "像素工作室",
+    "intro": "可选的收尾步骤。点击“应用”前不会有任何改变 — 打开步骤即可实时预览。",
+    "apply": "应用",
+    "cancel": "取消",
+    "undo": "撤销 (⌘Z)",
+    "redo": "重做 (⇧⌘Z)",
+    "revert": "还原所有编辑",
+    "colors": "种颜色",
+    "transparent": "透明背景",
+    "opaque": "不透明背景",
+    "next": "下一步",
+    "customColor": "自定义颜色",
+    "previewBadge": "预览 · 未应用",
+    "lock": {
+      "needsTransparency": "请先移除背景",
+      "alreadyAnimated": "已经是动画 — 直接使用 GIF/视频的帧"
+    },
+    "background": {
+      "title": "移除背景",
+      "desc": "硬切割 — 每个像素要么完全不透明，要么完全透明。",
+      "color": "背景颜色",
+      "noCandidates": "边缘已经透明。应用后会清理半透明像素。",
+      "tolerance": "容差",
+      "scope": "范围",
+      "fromEdges": "从边缘",
+      "everywhere": "全部",
+      "stat": "已清除 {{count}}px"
+    },
+    "lines": {
+      "title": "线条整理",
+      "desc": "保持原图粗细，均匀闭合的轮廓线。去掉重叠的线和多出来的线头。",
+      "thickness": "线条粗细",
+      "auto": "自动",
+      "thicknessFound": "这张图的轮廓线是 {{count}}px。",
+      "thicknessHint": "自动会沿用原图粗细：1px 保持 1px，2px 保持 2px。",
+      "corners": "拐角",
+      "cornersSquare": "直角",
+      "cornersDiagonal": "斜角",
+      "cornersHint": "直角保留拐弯处的 L 形像素，斜角会去掉它。自动跟随原图。",
+      "closeGaps": "连接断开的轮廓",
+      "closeGapsHint": "补上轮廓线的缺口，并修掉伸出线外的填充像素。",
+      "pruneSpurs": "去掉线头",
+      "pruneSpursHint": "删除伸出轮廓线外的短线。",
+      "despeckle": "去噪点",
+      "despeckleHint": "孤立的像素会融入周围颜色。眼睛高光和闪光会保留。",
+      "noLineArt": "这张图没有轮廓线，所以不会新画。只做噪点清理。",
+      "stat": "质量 {{from}} → {{to}} · 修正 {{count}}px"
+    },
+    "cleanup": {
+      "title": "清理",
+      "desc": "填补轮廓缺口、补洞、去除杂点。",
+      "bridge": "填补轮廓缺口",
+      "bridgeHint": "连接背景移除后留下的 1px 断口。",
+      "holes": "填补小孔",
+      "holesHint": "填充内部封闭的小透明孔。",
+      "islands": "移除孤立像素",
+      "islandsHint": "删除漂浮的小杂点。",
+      "maxSize": "最大尺寸",
+      "stat": "已更改 {{count}}px"
+    },
+    "outline": {
+      "title": "描边",
+      "desc": "给精灵图加上清晰的轮廓线。",
+      "placement": "位置",
+      "outer": "外侧",
+      "inner": "内侧",
+      "thickness": "粗细",
+      "shape": "转角",
+      "rounded": "圆角",
+      "square": "方角",
+      "color": "颜色",
+      "color_darkest": "最深色",
+      "color_black": "黑色",
+      "color_selective": "选择性",
+      "color_custom": "自定义",
+      "selectiveHint": "每个轮廓像素使用相邻颜色的更深色调 — 经典的“sel-out”风格。",
+      "clean": "保持线条粗细均匀",
+      "cleanHint": "已经有这个粗细的线的边缘不会再画，所以线条不会重叠。"
+    },
+    "palette": {
+      "title": "锁定调色板",
+      "desc": "减少颜色或匹配游戏调色板。",
+      "auto": "减色",
+      "preset": "预设",
+      "custom": "自定义",
+      "colors": "颜色数",
+      "customHint": "已识别 {{count}} 种颜色。粘贴 HEX 代码（支持 Lospec .hex）。",
+      "stat": "{{from}} → {{to}} 种颜色"
+    },
+    "export": {
+      "title": "导出精灵",
+      "desc": "整数倍缩放的游戏用 PNG。",
+      "scale": "倍率",
+      "trim": "裁剪空白边缘",
+      "trimHint": "裁剪到精灵的边界框。",
+      "size": "输出 {{w}} × {{h}}px",
+      "png": "下载精灵 PNG",
+      "palette": "下载调色板 (.hex)",
+      "gif": "下载 GIF（{{count}}帧）",
+      "sheet": "下载精灵图"
+    },
+    "auto": "自动",
+    "animate": {
+      "title": "动画",
+      "desc": "用一帧干净的画面生成待机、跳跃或受击循环。",
+      "motion": "动作",
+      "strength": "强度",
+      "speed": "速度",
+      "frames": "{{count}} 帧",
+      "trimHint": "裁剪到动作覆盖的区域。",
+      "gif": "下载 GIF",
+      "sheet": "下载精灵图集",
+      "playing": "动画预览",
+      "kind_breathe": "呼吸",
+      "kindHint_breathe": "待机，上身下沉",
+      "kind_bounce": "跳跃",
+      "kindHint_bounce": "压缩·起跳·落地",
+      "kind_float": "漂浮",
+      "kindHint_float": "轻轻悬浮",
+      "kind_sway": "摇摆",
+      "kindHint_sway": "顶部左右摆动",
+      "kind_jelly": "果冻",
+      "kindHint_jelly": "挤压与拉伸",
+      "kind_spin": "旋转",
+      "kindHint_spin": "像硬币一样转",
+      "kind_hit": "受击",
+      "kindHint_hit": "闪白 + 抖动"
+    },
+    "quality": {
+      "label": "质量",
+      "outline": "轮廓闭合：{{value}}",
+      "even": "均匀的 {{count}}px 线：{{value}}",
+      "noOutline": "没有轮廓线",
+      "stray": "多出的线条像素：{{count}}",
+      "corners": "不一致的拐角：{{count}}",
+      "orphans": "孤立像素：{{count}}"
+    },
+    "autoClean": {
+      "label": "一键清理",
+      "hint": "去掉纯色背景，再按原图粗细把轮廓线整理均匀。可以撤销。",
+      "done": "已清理 — 可在下方微调"
+    },
+    "frames": "{{count}}帧"
   }
 }

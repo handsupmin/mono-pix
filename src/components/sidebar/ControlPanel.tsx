@@ -22,6 +22,8 @@ import { ConvertButton } from '@/components/shared/ConvertButton'
 import { cn } from '@/lib/utils'
 import { fitResolutionToAspect } from 'fast-pixelizer'
 import i18n from '@/lib/i18n'
+import { encodeGif } from '@/lib/animate'
+import { scaleNearest } from '@/lib/pixel-ops'
 
 function downloadDataUrl(dataUrl: string, filename: string) {
   const a = document.createElement('a')
@@ -176,6 +178,7 @@ export function ControlPanel() {
     rowCuts,
   } = useConversionStore()
   const resetConversion = useConversionStore((state) => state.reset)
+  const resultAnimation = useConversionStore((state) => state.animation)
   const { image } = useUploadStore()
   const { croppedAreaPixels } = useCropStore()
   const validResolutions = useValidResolutions()
@@ -211,6 +214,25 @@ export function ControlPanel() {
 
   const handleDownload = () => {
     if (!resultDataUrl || !image) return
+    if (resultAnimation) {
+      // Original size: scale the pixel grid back up to roughly the cropped source size.
+      const first = resultAnimation.frames[0]
+      const scale =
+        outputMode === 'original-size' && croppedAreaPixels
+          ? Math.max(1, Math.round(croppedAreaPixels.width / first.width))
+          : 1
+      const bytes = encodeGif(
+        resultAnimation.frames.map((f) => scaleNearest(f, scale)),
+        resultAnimation.fps,
+      )
+      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'image/gif' }))
+      downloadDataUrl(
+        url,
+        buildFilename(image.file.name, resolution, outputMode).replace(/\.png$/, '.gif'),
+      )
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+      return
+    }
     downloadDataUrl(resultDataUrl, buildFilename(image.file.name, resolution, outputMode))
   }
 

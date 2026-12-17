@@ -1,10 +1,12 @@
-import { fitResolutionToAspect, pixelate, snap } from 'fast-pixelizer'
+import { fitResolutionToAspect, pixelate, snap, snapFrames } from 'fast-pixelizer'
 
 export type PixelateRequest = {
   imageData: ImageData
   resolution: number
   pixelateMode: 'average' | 'frequent' | 'snap'
   colorVariety?: number
+  /** Every cropped frame of an animation (`imageData` is the first one). */
+  frames?: ImageData[]
 }
 
 export type PixelateResponse =
@@ -16,6 +18,11 @@ export type PixelateResponse =
       detectedResolution?: number
       colCuts?: number[]
       rowCuts?: number[]
+      /** Cell boundaries in the cropped *input*, when they are not simply uniform. */
+      sourceColCuts?: number[]
+      sourceRowCuts?: number[]
+      /** Grid-level frames (one pixel per cell) when the input was an animation. */
+      frames?: ImageData[]
     }
   | { type: 'error'; message: string }
 
@@ -107,6 +114,89 @@ function expandGridToSize(grid: ImageData, width: number, height: number): Image
 
 // ─── Main message handler ────────────────────────────────────────────────────
 
+/** Paint a grid-level image back along explicit cell boundaries. */
+function expandGridWithCuts(grid: ImageData, colCuts: number[], rowCuts: number[]): ImageData {
+  const width = colCuts[colCuts.length - 1]
+  const height = rowCuts[rowCuts.length - 1]
+  const data = new Uint8ClampedArray(width * height * 4)
+  for (let row = 0; row < grid.height; row++) {
+    for (let col = 0; col < grid.width; col++) {
+      const s = (row * grid.width + col) * 4
+      for (let y = rowCuts[row]; y < rowCuts[row + 1]; y++) {
+        for (let x = colCuts[col]; x < colCuts[col + 1]; x++) {
+          data.set(grid.data.subarray(s, s + 4), (y * width + x) * 4)
+        }
+      }
+    }
+  }
+  return new ImageData(data, width, height)
+}
+
+function convertFrames(request: PixelateRequest, post: (s: number, t: number, m: string) => void) {
+  const frames = request.frames!
+  const { imageData, resolution, pixelateMode, colorVariety } = request
+  post(0, 4, 'preparingCrop')
+  post(1, 4, 'detectingGrid')
+
+  let gridFrames: ImageData[]
+  let colCuts: number[] | undefined
+  let rowCuts: number[] | undefined
+  let detectedResolution: number | undefined
+  if (pixelateMode === 'snap') {
+    const snapped = snapFrames(frames, { colorVariety: colorVariety ?? 32 })
+    gridFrames = snapped.frames.map(
+      (data) => new ImageData(new Uint8ClampedArray(data), snapped.width, snapped.height),
+    )
+    colCuts = snapped.colCuts
+    rowCuts = snapped.rowCuts
+    detectedResolution = snapped.detectedResolution
+  } else {
+    const grid = fitResolutionToAspect(imageData, resolution)
+    gridFrames = frames.map((frame) =>
+      toImageData(
+        pixelate(frame, {
+          resolution: grid,
+          mode: pixelateMode === 'frequent' ? 'clean' : 'detail',
+          output: 'resized',
+        }),
+      ),
+    )
+  }
+  post(2, 4, 'renderingPixel')
+
+  const resizedResult = new ImageData(
+    new Uint8ClampedArray(gridFrames[0].data),
+    gridFrames[0].width,
+    gridFrames[0].height,
+  )
+  const originalResult =
+    colCuts && rowCuts
+      ? expandGridWithCuts(resizedResult, colCuts, rowCuts)
+      : expandGridToSize(resizedResult, imageData.width, imageData.height)
+  post(3, 4, 'finalizingPreview')
+
+  self.postMessage(
+    {
+      type: 'done',
+      originalResult,
+      resizedResult,
+      detectedResolution,
+      colCuts,
+      rowCuts,
+      sourceColCuts: colCuts,
+      sourceRowCuts: rowCuts,
+      frames: gridFrames,
+    } satisfies PixelateResponse,
+    {
+      transfer: [
+        originalResult.data.buffer,
+        resizedResult.data.buffer,
+        ...gridFrames.map((f) => f.data.buffer),
+      ],
+    },
+  )
+}
+
 self.onmessage = (e: MessageEvent<PixelateRequest>) => {
   const { imageData, resolution, pixelateMode, colorVariety } = e.data
 
@@ -114,7 +204,9 @@ self.onmessage = (e: MessageEvent<PixelateRequest>) => {
     self.postMessage({ type: 'progress', step, total, message } satisfies PixelateResponse)
 
   try {
-    if (pixelateMode === 'snap') {
+    if (e.data.frames && e.data.frames.length > 1) {
+      convertFrames(e.data, post)
+    } else if (pixelateMode === 'snap') {
       post(0, 5, 'preparingCrop')
       post(1, 5, 'samplingColors')
       const snapped = snap(imageData, {
@@ -134,6 +226,8 @@ self.onmessage = (e: MessageEvent<PixelateRequest>) => {
           detectedResolution: snapped.detectedResolution,
           colCuts: snapped.colCuts,
           rowCuts: snapped.rowCuts,
+          sourceColCuts: snapped.sourceColCuts,
+          sourceRowCuts: snapped.sourceRowCuts,
         } satisfies PixelateResponse,
         { transfer: [originalResult.data.buffer, resizedResult.data.buffer] },
       )
