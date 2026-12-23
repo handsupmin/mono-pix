@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware'
 export const RESOLUTIONS = [8, 16, 32, 64, 128, 256] as const
 export type Resolution = (typeof RESOLUTIONS)[number]
 export type OutputMode = 'original-size' | 'resized'
-export type PixelateMode = 'average' | 'frequent' | 'snap'
+export type PixelateMode = 'average' | 'frequent' | 'artist' | 'snap'
 export type ViewMode = 'before' | 'after' | 'compare' | 'verify'
 export const LANGUAGES = ['en', 'ko', 'ja', 'zh', 'zh-TW', 'es'] as const
 export type Language = (typeof LANGUAGES)[number]
@@ -36,8 +36,10 @@ interface SettingsState {
   resetSettings: () => void
 }
 
+export const DEFAULT_RESOLUTION: Resolution = 32
+
 const DEFAULTS = {
-  resolution: 32 as Resolution,
+  resolution: DEFAULT_RESOLUTION as Resolution,
   outputMode: 'original-size' as OutputMode,
   pixelateMode: 'snap' as PixelateMode,
   viewMode: 'before' as ViewMode,

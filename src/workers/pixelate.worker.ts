@@ -1,9 +1,11 @@
-import { fitResolutionToAspect, pixelate, snap, snapFrames } from 'fast-pixelizer'
+import { fitResolutionToAspect, pixelate, pixelateFrames, snap, snapFrames } from 'fast-pixelizer'
+
+const SAMPLING = { average: 'detail', frequent: 'clean', artist: 'artist' } as const
 
 export type PixelateRequest = {
   imageData: ImageData
   resolution: number
-  pixelateMode: 'average' | 'frequent' | 'snap'
+  pixelateMode: 'average' | 'frequent' | 'artist' | 'snap'
   colorVariety?: number
   /** Every cropped frame of an animation (`imageData` is the first one). */
   frames?: ImageData[]
@@ -151,15 +153,13 @@ function convertFrames(request: PixelateRequest, post: (s: number, t: number, m:
     rowCuts = snapped.rowCuts
     detectedResolution = snapped.detectedResolution
   } else {
-    const grid = fitResolutionToAspect(imageData, resolution)
-    gridFrames = frames.map((frame) =>
-      toImageData(
-        pixelate(frame, {
-          resolution: grid,
-          mode: pixelateMode === 'frequent' ? 'clean' : 'detail',
-          output: 'resized',
-        }),
-      ),
+    const drawn = pixelateFrames(frames, {
+      resolution: fitResolutionToAspect(imageData, resolution),
+      mode: SAMPLING[pixelateMode],
+      colorVariety,
+    })
+    gridFrames = drawn.frames.map(
+      (data) => new ImageData(new Uint8ClampedArray(data), drawn.width, drawn.height),
     )
   }
   post(2, 4, 'renderingPixel')
@@ -237,7 +237,8 @@ self.onmessage = (e: MessageEvent<PixelateRequest>) => {
 
       const result = pixelate(imageData, {
         resolution: fitResolutionToAspect(imageData, resolution),
-        mode: pixelateMode === 'frequent' ? 'clean' : 'detail',
+        mode: SAMPLING[pixelateMode],
+        colorVariety,
         output: 'resized',
       })
 

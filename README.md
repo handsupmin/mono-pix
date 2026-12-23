@@ -56,6 +56,8 @@ If you are generating new images specifically for Snap, we recommend Nano Banana
 
 **Detail** — average color per cell. Smoother gradients, more texture.
 
+**Illustration** — unbroken one-pixel lines first, then flat color between them. For turning drawings into pixel art.
+
 ---
 
 ## Features

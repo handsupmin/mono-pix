@@ -20,7 +20,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dexie": "^4.3.0",
-    "fast-pixelizer": "^1.4.0",
+    "fast-pixelizer": "^1.5.0",
     "gifenc": "^1.0.3",
     "gifuct-js": "^2.1.2",
     "i18next": "^25.8.18",

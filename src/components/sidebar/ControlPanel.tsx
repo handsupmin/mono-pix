@@ -7,6 +7,7 @@ import {
   useSettingsStore,
   RESOLUTIONS,
   COLOR_VARIETIES,
+  DEFAULT_RESOLUTION,
   type Resolution,
   type ColorVariety,
   type OutputMode,
@@ -245,6 +246,10 @@ export function ControlPanel() {
   const handlePixelateModeChange = (mode: PixelateMode) => {
     if (mode === pixelateMode) return
     setPixelateMode(mode)
+    // A face needs more pixels than the default grid has.
+    if (mode === 'artist' && resolution === DEFAULT_RESOLUTION && validResolutions.has(128)) {
+      setResolution(128)
+    }
     resetConversion()
   }
 
@@ -340,10 +345,11 @@ export function ControlPanel() {
         <label className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
           {t('controls.convertType')}
         </label>
-        <div className="flex gap-1">
+        <div className="grid grid-cols-2 gap-1">
           {(
             [
               ['snap', t('controls.convertType3')],
+              ['artist', t('controls.convertType4')],
               ['frequent', t('controls.convertType1')],
               ['average', t('controls.convertType2')],
             ] as [PixelateMode, string][]
@@ -352,7 +358,7 @@ export function ControlPanel() {
               key={mode}
               onClick={() => handlePixelateModeChange(mode)}
               className={cn(
-                'flex-1 text-xs px-2 py-1 rounded-md font-medium transition-colors',
+                'text-xs px-2 py-1.5 rounded-md font-medium transition-colors',
                 pixelateMode === mode
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted hover:bg-muted/70 text-foreground',
@@ -403,8 +409,8 @@ export function ControlPanel() {
         </>
       )}
 
-      {/* 4b. Color Variety (Snap mode only) */}
-      {pixelateMode === 'snap' && (
+      {/* 4b. Color Variety (modes that draw with one small palette) */}
+      {(pixelateMode === 'snap' || pixelateMode === 'artist') && (
         <>
           <div className="px-4 py-3 flex flex-col gap-2">
             <label className="text-xs text-muted-foreground font-medium uppercase tracking-wider">

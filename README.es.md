@@ -48,6 +48,7 @@ Si vas a generar imágenes nuevas específicamente para Snap, recomendamos Nano 
 - **Recorte** — Editor de relación de aspecto 1:1 con arrastre y zoom
 - **Limpio (Clean)** — Usa el color más frecuente en cada celda. Bordes nítidos y estilo gráfico. De 8×8 a 256×256
 - **Detalle (Detail)** — Usa el color promedio de cada celda. Degradados más suaves y mayor textura
+- **Ilustración (Illustration)** — Redibuja las líneas con 1 px sin cortes y rellena con colores planos. Para convertir ilustraciones en pixel art
 - **Comparar** — Vistas antes / después / comparación dividida
 - **Descargar** — Exporta como PNG manteniendo el tamaño original o ajustando a la resolución seleccionada
 - **Historial** — Los últimos 10 resultados guardados localmente en tu navegador

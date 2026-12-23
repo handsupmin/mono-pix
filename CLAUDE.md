@@ -103,6 +103,7 @@ useConvert hook
 
 - **frequent (Clean / 깔끔함)**: 셀 내 색상을 `Q=8` 단위로 quantize 후 최빈값 선택. 선명하고 그래픽적.
 - **average (Detail / 섬세함)**: 셀 내 불투명 픽셀의 RGB 평균. 부드러운 그라데이션.
+- **artist (Illustration / 일러스트)**: 끊기지 않는 1px 선을 먼저 긋고 그 사이를 평평한 색으로 채움. 팔레트는 `colorVariety` 이하. 기본 해상도(32)에서 고르면 128로 올림.
 
 셀 경계 계산: `Math.round(col * cellW)` — 갭/오버랩 없이 인접 셀이 정확히 맞붙음.
 
