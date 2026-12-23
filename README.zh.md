@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
 
-[English](./README.md) · [한국어](./README.ko.md) · [日本語](./README.ja.md) · [Español](./README.es.md)
+[English](./README.md) · [한국어](./README.ko.md) · [日本語](./README.ja.md) · [繁體中文](./README.zh-TW.md) · [Español](./README.es.md)
 
 ---
 
@@ -51,7 +51,7 @@ ChatGPT 生成的“像素画风”图片，通常不是很理想的 Snap 输入
 - **对比** — 转换前 / 转换后 / 分屏对比视图
 - **下载** — 导出为 PNG，可保持原始裁剪尺寸或按所选分辨率调整大小
 - **历史记录** — 最近 10 条结果本地保存在浏览器中
-- **多语言** — 英语、韩语、日语、中文（简体）、西班牙语
+- **多语言** — 英语、韩语、日语、中文（简体、繁体）、西班牙语
 
 所有处理均在 Web Worker 中运行，数据不会离开你的设备。
 

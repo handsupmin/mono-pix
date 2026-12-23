@@ -94,7 +94,7 @@ useConvert hook
 ### 설정 persist 범위
 
 `settings.store`는 Zustand `persist` 미들웨어 사용.
-**localStorage에 저장되는 것**: `language`, `outputMode` 만.
+**localStorage에 저장되는 것**: `language`, `languagePicked`, `outputMode`, `darkMode`.
 `resolution`, `pixelateMode`, `viewMode`, `gridOverlay` 는 세션마다 초기화됨 (의도적).
 
 ### 픽셀화 로직 (`pixelate.worker.ts`)
@@ -178,11 +178,13 @@ Language → Reset Settings → **Convert Type** → Resolution → Grid Overlay
 
 ## i18n
 
-번역 키 파일: `src/locales/en/translation.json`, `src/locales/ko/translation.json`
+번역 키 파일: `src/locales/{en,ko,ja,zh,zh-TW,es}/translation.json` (`zh`는 간체, `zh-TW`는 대만식 번체).
 
-새 UI 텍스트 추가 시 반드시 **en/ko 둘 다** 추가. 누락되면 키 문자열이 그대로 노출됨.
+새 UI 텍스트 추가 시 **모든 언어 파일**에 추가. 누락되면 영어로 대체됨.
 
-언어 변경: `settings.store`의 `language` 업데이트 + `i18n.changeLanguage()` 동기 호출 (둘 다 필요).
+시작 언어(`lib/i18n.ts`의 `initialLanguage`): 사용자가 고른 언어(`languagePicked`) → 페이지 언어(`/zh/`는 간체, `/zh-tw/`는 번체) → 브라우저 언어(zh-TW·zh-HK·zh-MO는 번체, 그 밖의 zh는 간체) → 영어.
+
+언어 변경: `settings.store`의 `setLanguage`(고른 것으로 기록) + `i18n.changeLanguage()` 동기 호출 (둘 다 필요).
 
 ---
 

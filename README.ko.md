@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
 
-[English](./README.md) · [日本語](./README.ja.md) · [中文](./README.zh.md) · [Español](./README.es.md)
+[English](./README.md) · [日本語](./README.ja.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · [Español](./README.es.md)
 
 ---
 
@@ -51,7 +51,7 @@ AI 픽셀 아트를 생성할 때는 Nano Banana처럼 처음부터 정사각 �
 - **비교** — 원본 / 결과 / 분할 비교 보기
 - **다운로드** — PNG로 내보내기, 원본 크기 유지 또는 선택한 해상도로 저장
 - **히스토리** — 최근 10개 결과를 브라우저에 로컬 저장
-- **다국어** — 한국어, 영어, 일본어, 중국어(간체), 스페인어
+- **다국어** — 한국어, 영어, 일본어, 중국어(간체·번체), 스페인어
 
 모든 처리는 Web Worker에서 이루어지며, 데이터는 기기 밖으로 전송되지 않습니다.
 

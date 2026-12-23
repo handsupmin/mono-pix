@@ -10,7 +10,7 @@ Rápido, gratis, y funciona en tu navegador. Sin servidor, sin cuenta.
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
 
-[English](./README.md) · [한국어](./README.ko.md) · [日本語](./README.ja.md) · [中文](./README.zh.md)
+[English](./README.md) · [한국어](./README.ko.md) · [日本語](./README.ja.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md)
 
 ---
 
@@ -51,7 +51,7 @@ Si vas a generar imágenes nuevas específicamente para Snap, recomendamos Nano 
 - **Comparar** — Vistas antes / después / comparación dividida
 - **Descargar** — Exporta como PNG manteniendo el tamaño original o ajustando a la resolución seleccionada
 - **Historial** — Los últimos 10 resultados guardados localmente en tu navegador
-- **Multiidioma** — Inglés, coreano, japonés, chino simplificado, español
+- **Multiidioma** — Inglés, coreano, japonés, chino simplificado y tradicional, español
 
 Todo el procesamiento ocurre en un Web Worker. Nada sale de tu dispositivo.
 

@@ -10,7 +10,7 @@ Fast, free, and runs in your browser. No server, no account.
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
 
-[한국어](./README.ko.md) · [日本語](./README.ja.md) · [中文](./README.zh.md) · [Español](./README.es.md)
+[한국어](./README.ko.md) · [日本語](./README.ja.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · [Español](./README.es.md)
 
 ---
 
@@ -71,7 +71,7 @@ If you are generating new images specifically for Snap, we recommend Nano Banana
 - **Download** — PNG export, original size or resized
 - **History** — last 10 results saved locally
 - **Dark mode** — full dark mode support
-- **i18n** — English, Korean, Japanese, Chinese, Spanish
+- **i18n** — English, Korean, Japanese, Chinese (Simplified and Traditional), Spanish; follows the browser language on the first visit
 
 All processing runs in a Web Worker. Nothing leaves your device.
 

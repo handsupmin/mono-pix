@@ -6,7 +6,8 @@ export type Resolution = (typeof RESOLUTIONS)[number]
 export type OutputMode = 'original-size' | 'resized'
 export type PixelateMode = 'average' | 'frequent' | 'snap'
 export type ViewMode = 'before' | 'after' | 'compare' | 'verify'
-export type Language = 'en' | 'ko' | 'ja' | 'zh' | 'es'
+export const LANGUAGES = ['en', 'ko', 'ja', 'zh', 'zh-TW', 'es'] as const
+export type Language = (typeof LANGUAGES)[number]
 
 export const COLOR_VARIETIES = [8, 16, 24, 32, 64, 128, 256] as const
 export type ColorVariety = (typeof COLOR_VARIETIES)[number]
@@ -19,6 +20,8 @@ interface SettingsState {
   gridOverlay: boolean
   gridColor: string
   language: Language
+  /** Whether the visitor chose the language (otherwise it follows the browser). */
+  languagePicked: boolean
   colorVariety: ColorVariety
   darkMode: boolean
   setResolution: (r: Resolution) => void
@@ -41,6 +44,7 @@ const DEFAULTS = {
   gridOverlay: false,
   gridColor: '#ffffff',
   language: 'en' as Language,
+  languagePicked: false,
   colorVariety: 256 as ColorVariety,
   darkMode: false,
 }
@@ -55,7 +59,7 @@ export const useSettingsStore = create<SettingsState>()(
       setViewMode: (viewMode) => set({ viewMode }),
       setGridOverlay: (gridOverlay) => set({ gridOverlay }),
       setGridColor: (gridColor) => set({ gridColor }),
-      setLanguage: (language) => set({ language }),
+      setLanguage: (language) => set({ language, languagePicked: true }),
       setColorVariety: (colorVariety) => set({ colorVariety }),
       setDarkMode: (darkMode) => set({ darkMode }),
       resetSettings: () =>
@@ -71,6 +75,7 @@ export const useSettingsStore = create<SettingsState>()(
       name: 'monopix-settings',
       partialize: (state) => ({
         language: state.language,
+        languagePicked: state.languagePicked,
         outputMode: state.outputMode,
         darkMode: state.darkMode,
       }),

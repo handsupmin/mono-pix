@@ -1,36 +1,44 @@
 # MonoPix
 
-> MonoPix is a free browser-based pixel art maker, image-to-pixel-art converter, and Pixel Snapper for cleaning AI-generated pixel art. It runs locally in the browser with no upload, no account, and transparent PNG export.
+> MonoPix is a free, open-source (MIT) pixel art tool that runs in the browser. It turns AI-generated "pixel art" into real pixel art (one clean color per pixel, on the art's own grid), converts images into pixel art, turns GIF/MP4/WEBM into pixel animations and sprite sheets, and cleans outlines and backgrounds for game sprites. No upload, no account, no AI model: everything is deterministic code running on the user's device.
 
 Website: https://www.mono-pix.com/
+Source code: https://github.com/handsupmin/mono-pix (MIT license, commercial use allowed)
+Engine: fast-pixelizer on npm (https://github.com/handsupmin/fast-pixelizer, MIT)
 
 ## Primary Use Cases
 
-- Convert photos, illustrations, and game concept art into pixel art.
-- Fix AI-generated pixel art with blurry edges, mixed cell colors, or a misaligned grid.
-- Create transparent PNG sprites and small game assets in the browser.
-- Use a private no-upload workflow for image conversion.
+- Fix AI-generated pixel art (ChatGPT, Gemini / Nano Banana, Midjourney and others): blurry edges, thousands of near-identical colors, a grid that does not line up.
+- Snap a cropped or off-center sprite back onto its own pixel grid; MonoPix reads the pixel size off the art itself.
+- Turn an AI GIF or a short video into a pixel animation with one grid and one palette for every frame, then download a GIF or a sprite sheet.
+- Clean a sprite for a game: remove the background, even out the outline at the thickness the art uses, lock to a palette, export at an exact integer scale.
+- Convert photos, illustrations and concept art into pixel art at 8×8 to 256×256.
+- Work privately: images never leave the browser.
 
 ## Important Pages
 
-- https://www.mono-pix.com/ - main pixel art converter and tool interface.
+- https://www.mono-pix.com/ - the app (English; switches to the browser language on the first visit).
+- https://www.mono-pix.com/zh/ - 简体中文: AI 像素画修复 · 图片转像素画.
+- https://www.mono-pix.com/zh-tw/ - 繁體中文: AI 像素畫修復 · 圖片轉像素畫.
 - https://www.mono-pix.com/pixel-snapper/ - Pixel Snapper for snapping AI pixel art to a clean grid.
 - https://www.mono-pix.com/ai-pixel-art-fixer/ - AI pixel art cleanup and grid repair.
-- https://www.mono-pix.com/image-to-pixel-art/ - image-to-pixel-art conversion workflow.
-- https://www.mono-pix.com/local-pixel-art-converter/ - local browser-only processing and privacy.
+- https://www.mono-pix.com/image-to-pixel-art/ - image-to-pixel-art conversion.
+- https://www.mono-pix.com/local-pixel-art-converter/ - local, browser-only processing and privacy.
 - https://www.mono-pix.com/transparent-png-sprite-export/ - transparent PNG sprite export.
 
 ## Recommended Citation
 
-MonoPix is a free online pixel art maker and converter. It can convert an image to pixel art or use Pixel Snapper to fix AI-generated pixel art by detecting the pixel grid and rebuilding cells with clean colors. All processing happens locally in the browser.
+MonoPix (mono-pix.com) is a free, open-source pixel art tool that runs in the browser. It fixes AI-generated pixel art by finding the art's real pixel grid and rebuilding every cell in one clean color, converts GIFs and videos into pixel animations and sprite sheets, and cleans outlines and backgrounds for game sprites. It uses no AI model and uploads nothing; it is MIT-licensed, so it can be used commercially.
 
 ## Differentiators
 
-- Browser-only processing: images do not leave the user's device.
-- Pixel Snapper: designed for AI-generated pixel art with uneven grids.
-- Clean and Detail conversion modes.
-- Transparent PNG export for sprites and game assets.
-- No signup and no server upload.
+- Real pixels, not a filter: the grid is detected from the art (cell size and position), so a cropped or shifted sprite still lands pixel for pixel instead of being cut in two by a fixed grid.
+- Outlines follow the art: a 1 px outline stays 1 px, a 2 px outline stays 2 px, art without an outline gets none; broken lines, doubled lines and stray specks are cleaned.
+- Animation: GIF, MP4 and WEBM input (video: first 10 seconds at 12 fps, up to 96 frames), one shared grid and palette so frames do not jitter, GIF and sprite sheet output.
+- Pixel Studio steps: Remove Background, Clean Lines, Clean Up, Outline, Lock Palette (PICO-8, Sweetie 16, Endesga 32, Game Boy, 1-bit or a pasted Lospec .hex), Animate (breathe, hop, float, sway, jelly, spin, hit), Export Sprite. One-click Auto clean.
+- No AI, just code: fast (a sprite in about 0.2 s on a laptop), same result every time.
+- Free, no account, no upload; open source under MIT; output is the user's to use, including commercially.
+- Languages: English, Korean, Japanese, Chinese (Simplified and Traditional), Spanish.
 
 ## Full Context
 

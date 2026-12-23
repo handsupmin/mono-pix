@@ -10,7 +10,7 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue) ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
 
-[English](./README.md) · [한국어](./README.ko.md) · [中文](./README.zh.md) · [Español](./README.es.md)
+[English](./README.md) · [한국어](./README.ko.md) · [简体中文](./README.zh.md) · [繁體中文](./README.zh-TW.md) · [Español](./README.es.md)
 
 ---
 
@@ -51,7 +51,7 @@ Snap 用の入力を新しく生成するなら、Nano Banana のように、最
 - **比較** — 変換前 / 変換後 / 分割比較ビュー
 - **ダウンロード** — PNGで出力、元サイズ維持または選択した解像度にリサイズ
 - **履歴** — 直近10件をブラウザにローカル保存
-- **多言語** — 英語、韓国語、日本語、中国語（簡体字）、スペイン語
+- **多言語** — 英語、韓国語、日本語、中国語（簡体字・繁体字）、スペイン語
 
 すべての処理はWeb Workerで実行。データは一切外部に送信されません。
 

@@ -14,6 +14,8 @@ export default defineConfig({
         imageToPixelArt: path.resolve(__dirname, 'image-to-pixel-art/index.html'),
         aiPixelArtFixer: path.resolve(__dirname, 'ai-pixel-art-fixer/index.html'),
         localPixelArtConverter: path.resolve(__dirname, 'local-pixel-art-converter/index.html'),
+        zhHans: path.resolve(__dirname, 'zh/index.html'),
+        zhHant: path.resolve(__dirname, 'zh-tw/index.html'),
         transparentPngSpriteExport: path.resolve(
           __dirname,
           'transparent-png-sprite-export/index.html',
